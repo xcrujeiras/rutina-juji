@@ -20,12 +20,12 @@ Cada tarjeta lee su foto de la carpeta `img/maquinas/`. Para cambiar una foto ba
 
 | Ejercicio | Archivo |
 |---|---|
-| Hip thrust en máquina | `ht.jpg` (ahora no hay foto) |
+| Hip thrust en máquina | `ht.jpg` |
 | Sentadilla goblet, Peso muerto rumano y Curl de bíceps | `mancuernas.jpg` (la comparten las tres) |
 | Jalón al pecho | `lat.jpg` |
 | Abducción de cadera | `abd.jpg` |
 | Prensa de piernas | `lp.jpg` |
-| Curl femoral sentado | `lc.jpg` (ahora no hay foto) |
+| Curl femoral sentado | `lc.jpg` |
 | Patada de glúteo en polea | `kb.jpg` |
 | Remo sentado en polea | `row.jpg` |
 
@@ -41,15 +41,13 @@ Consejos:
 
 - Mejor en horizontal y que se vea la máquina entera. Se muestra en un recuadro 4:3 sin recortar.
 - Que pese poco (menos de 300 KB si puedes): las fotos del iPhone pesan varios MB. Una forma fácil de reducirla es enviártela por WhatsApp y guardar la que recibes.
-- Si es una foto tuya, debajo seguiría saliendo el crédito del autor de la foto anterior («Foto: …»). Para quitarlo: abre `index.html`, pulsa el lápiz (**Edit this file**), busca el nombre del archivo (por ejemplo `lat.jpg`) y en esa línea (en cada línea donde aparezca, si son las mancuernas) borra el trozo que empieza por `,cr:"` y termina justo antes de `}` (incluye también el `,u:"…"`). Pulsa **Commit changes**. Si no quieres tocar nada, no pasa nada: solo es el texto del crédito.
-- Para `ht.jpg` y `lc.jpg`, que ahora no tienen foto, basta con subirla: aparecerá sola.
 
 ## Archivos
 
 - `index.html`: la app entera.
 - `manifest.webmanifest` e `icons/`: lo que hace falta para instalarla como app.
 - `sw.js`: hace que funcione sin cobertura (guarda la app y las fotos en el móvil).
-- `img/maquinas/`: fotos de las máquinas. Autores y licencias en [CREDITOS.md](CREDITOS.md).
+- `img/maquinas/`: fotos de las máquinas. Origen y licencias en [CREDITOS.md](CREDITOS.md).
 - `herramientas/generar_iconos.py`: script que genera los iconos (`python3 herramientas/generar_iconos.py`).
 - `.nojekyll`: indica a GitHub Pages que publique los archivos tal cual.
 

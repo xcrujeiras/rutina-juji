@@ -78,10 +78,8 @@ main.band{padding-top:20px}
 @supports not (aspect-ratio:1){.fig{height:170px}}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
 .num{position:absolute;left:10px;top:10px;font:700 18px/1 "Barlow Condensed","Arial Narrow",sans-serif;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg)}
-.esq{position:absolute;right:10px;top:12px;font-size:10px;color:var(--soft)}
 .body{padding:13px 14px 14px;display:grid;gap:9px}
 .ex h3{font-size:25px}
-.alt{font-size:12px;color:var(--soft);margin-top:-7px}
 .rx{display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center}
 .rx strong{font:700 25px/1 "Barlow Condensed","Arial Narrow",sans-serif;background:var(--sun);color:#2a1426;padding:4px 9px;border-radius:8px;white-space:nowrap}
 .rx span{font-size:12px;color:var(--soft)}
@@ -91,18 +89,13 @@ main.band{padding-top:20px}
 .maq-ph{position:relative;aspect-ratio:4/3;width:100%;border-radius:11px;overflow:hidden;background:var(--figbg)}
 @supports not (aspect-ratio:1){.maq-ph{height:0;padding-top:75%}}
 .maq-ph img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
-.maq-cr{font-size:10.5px;line-height:1.3;color:var(--soft);margin-top:-2px}
-.maq-cr a{color:inherit}
-.maq.sin-foto .maq-ph,.maq.sin-foto .maq-cr{display:none}
-.mus{font-size:12px;display:flex;gap:8px;align-items:baseline}
-.mus::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--coral);transform:translateY(1px)}
+.maq.sin-foto .maq-ph{display:none}
 .last{font-size:12.5px;background:var(--figbg);border-radius:10px;padding:8px 10px}
 .last b{white-space:nowrap}
 .last.flash{outline:2px solid var(--ok)}
 .tip{font-size:12.5px;border-left:3px solid var(--sun);padding:2px 0 2px 10px}
 .vid{display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;border-radius:11px;background:var(--coral);color:#2a1426;text-decoration:none;font-weight:600;font-size:14px}
 .vid::before{content:"";width:0;height:0;border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}
-.vsub{font-size:11px;color:var(--soft);margin-top:-5px;text-align:center}
 details.dd2{border:1px solid var(--line);border-radius:11px}
 details.dd2>summary{list-style:none;cursor:pointer;padding:0 12px;touch-action:manipulation}
 details.dd2>summary::-webkit-details-marker{display:none}
@@ -204,7 +197,7 @@ details.log{border-width:1.5px}
 .file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 </style>
 <section id="v-progreso" class="band" role="tabpanel" aria-labelledby="n-progreso" hidden><div class="wrap pv">
-  <p class="store" id="storeBox" aria-live="polite"></p>
+  <p class="store" id="storeBox" aria-live="polite" hidden></p>
   <div class="panel">
     <h2>Evolución del peso</h2>
     <label for="exSel" class="lbl">Elige un ejercicio</label>
@@ -254,7 +247,6 @@ table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
 th{font-size:12px;color:var(--soft);font-weight:600}
 td.up{font-weight:600;color:var(--coral)}
-.cap{font-size:12px;color:var(--soft);margin:6px 0 0}
 </style>
 <section id="v-guia" class="band" role="tabpanel" aria-labelledby="n-guia" hidden><div class="wrap gv">
   <div class="panel">
@@ -270,11 +262,6 @@ td.up{font-weight:600;color:var(--coral)}
     <p>Las primeras semanas son para aprender la técnica: no hace falta acabar las series agotada.</p>
   </div>
   <div class="panel">
-    <h2>Cómo alternar A y B</h2>
-    <p>Cada sesión haces un solo entreno, entero y en orden. La siguiente vez, el otro: A, B, A, B…</p>
-    <p>Al acabar, pulsa «Marcar el Día A como terminado» (o el B) debajo de los ejercicios. Así la app te dirá cuál toca la próxima vez. Apuntar un ejercicio suelto no cuenta como sesión terminada, y la app nunca cambia sola el día que has elegido.</p>
-  </div>
-  <div class="panel">
     <h2>Cuándo subir el peso</h2>
     <p>Cuando hagas el número máximo de repeticiones en las dos series, con buena técnica, puedes probar a subir un poco el peso la siguiente vez. Si prefieres mantenerlo, también está bien. La tercera serie es opcional y no cuenta para este aviso.</p>
     <div class="tbl"><table>
@@ -286,29 +273,6 @@ td.up{font-weight:600;color:var(--coral)}
         <tr><td>Sesión 4</td><td>32,5 kg</td><td>10 / 10</td><td>Nuevo peso de trabajo</td></tr>
       </tbody>
     </table></div>
-    <p class="cap">Ejemplo con pesos inventados.</p>
-  </div>
-  <div class="panel">
-    <h2>Recomendaciones</h2>
-    <ul>
-      <li>Entre series, descansa lo que indica cada tarjeta: de 60 segundos a 2 minutos.</li>
-      <li>Descansa al menos un día entre sesiones.</li>
-      <li>No hace falta llegar al fallo: termina cada serie con 1–3 repeticiones de reserva.</li>
-      <li>Primero la técnica, luego el peso.</li>
-      <li>Si notas un dolor agudo o en una articulación, para ese ejercicio.</li>
-      <li>Duerme bien y come lo suficiente: ahí también se nota el progreso.</li>
-      <li>Las máquinas cambian de un gimnasio a otro: si no encuentras una, pregunta al monitor por su nombre.</li>
-    </ul>
-  </div>
-  <div class="panel">
-    <h2>Sobre el objetivo</h2>
-    <ul>
-      <li>El glúteo mayor es el músculo que más volumen da a la zona y el que la proyecta hacia atrás.</li>
-      <li>El glúteo medio, en el lateral y la parte alta, ayuda a la forma y a estabilizar la cadera.</li>
-      <li>Cada ejercicio los trabaja de una manera distinta, por eso la rutina combina varios.</li>
-      <li>Ningún ejercicio garantiza una forma concreta del glúteo.</li>
-      <li>Lo que más cuenta es la constancia, subir poco a poco, descansar y comer bien.</li>
-    </ul>
   </div>
 </div></section>
 
@@ -360,7 +324,7 @@ B:[
  mov:"Lleva los talones hacia abajo y hacia atrás, por debajo del asiento, todo lo que puedas.",
  vol:"Deja que las piernas vuelvan despacio hasta casi estirarse.",
  err:["Levantar el culo del asiento.","Soltar el peso de golpe al volver."],
- url:MW+"machine-seated-leg-curl?model=f",vnote:"El vídeo se entiende solo; el texto de esa ficha está en inglés."},
+ url:MW+"machine-seated-leg-curl?model=f"},
 {k:"kb",n:"Patada de glúteo en polea",alt:"Tobillera en la polea baja",m:"Glúteo",s:2,lo:12,hi:15,leg:true,rest:"Por pierna · descanso 60 s",a:"kb",
  ini:"Engancha la tobillera a la polea baja y póntela. De cara a la máquina, agárrate a ella e inclina un poco el cuerpo hacia delante.",
  mov:"Lleva la pierna hacia atrás apretando el culo, hasta donde llegues sin mover la espalda.",
@@ -404,16 +368,16 @@ const XK=k=>BYK[k]||RBYK[k]||null; /* cualquier ejercicio conocido, activo o ret
 const RET_TAG="(ya no está en la rutina)";
 /* Foto de la máquina o el material: se lee de img/maquinas/<f>. Para cambiarla basta con subir otra foto con el mismo nombre. */
 const FOTO={
- ht:{f:"ht.jpg",q:"Búscala en el gimnasio:",n:"máquina de hip thrust",alt:"Máquina de hip thrust: asiento bajo con un acolchado que va sobre la cadera"},
- sq:{f:"mancuernas.jpg",q:"Necesitas:",n:"mancuernas",alt:"Estante con mancuernas de distintos pesos",cr:"Santeri Viinamäki · CC BY-SA 4.0",u:"https://commons.wikimedia.org/wiki/File:Dumbbells_on_rack_20180112.jpg"},
- rdl:{f:"mancuernas.jpg",q:"Necesitas:",n:"mancuernas",alt:"Estante con mancuernas de distintos pesos",cr:"Santeri Viinamäki · CC BY-SA 4.0",u:"https://commons.wikimedia.org/wiki/File:Dumbbells_on_rack_20180112.jpg"},
- lat:{f:"lat.jpg",q:"Búscala en el gimnasio:",n:"máquina de jalón (polea alta)",alt:"Máquina de jalón: asiento, rodillo para sujetar los muslos y barra larga colgada de una polea alta",cr:"Santeri Viinamäki · CC BY-SA 4.0",u:"https://commons.wikimedia.org/wiki/File:Lat_pulldown_machine_20180112.jpg"},
- abd:{f:"abd.jpg",q:"Búscala en el gimnasio:",n:"máquina de abductores",alt:"Máquina de abductores: asiento con respaldo y acolchados a los lados de las rodillas",cr:"Teemeah · CC BY-SA 4.0",u:"https://commons.wikimedia.org/wiki/File:Hip_abductor_machine.jpg"},
- lp:{f:"lp.jpg",q:"Búscala en el gimnasio:",n:"prensa de piernas inclinada",alt:"Prensa de piernas inclinada: asiento reclinado y plataforma para los pies",cr:"Teemeah · CC BY-SA 4.0",u:"https://commons.wikimedia.org/wiki/File:Leg_press_machine.jpg"},
+ ht:{f:"ht.jpg",q:"Búscala en el gimnasio:",n:"máquina de hip thrust",alt:"Máquina de hip thrust: respaldo acolchado, asiento bajo y un cinturón que va sobre la cadera"},
+ sq:{f:"mancuernas.jpg",q:"Necesitas:",n:"mancuernas",alt:"Estante con mancuernas de distintos pesos"},
+ rdl:{f:"mancuernas.jpg",q:"Necesitas:",n:"mancuernas",alt:"Estante con mancuernas de distintos pesos"},
+ lat:{f:"lat.jpg",q:"Búscala en el gimnasio:",n:"máquina de jalón (polea alta)",alt:"Máquina de jalón: asiento, rodillo para sujetar los muslos y barra larga colgada de una polea alta"},
+ abd:{f:"abd.jpg",q:"Búscala en el gimnasio:",n:"máquina de abductores",alt:"Máquina de abductores: asiento con respaldo y acolchados a los lados de las rodillas"},
+ lp:{f:"lp.jpg",q:"Búscala en el gimnasio:",n:"prensa de piernas inclinada",alt:"Prensa de piernas inclinada: asiento reclinado y plataforma para los pies"},
  lc:{f:"lc.jpg",q:"Búscala en el gimnasio:",n:"máquina de curl femoral sentado",alt:"Máquina de curl femoral sentado: rodillo sobre los muslos y otro detrás de los tobillos"},
- kb:{f:"kb.jpg",q:"Búscala en el gimnasio:",n:"máquina de poleas, con la polea abajo y una tobillera",alt:"Mujer en una máquina de poleas con el cable de la polea baja enganchado a una tobillera, llevando la pierna hacia atrás",cr:"Nenad Stojkovic · CC BY 2.0",u:"https://commons.wikimedia.org/wiki/File:The_gym_girl_is_pulling_weight_with_her_leg_muscle.jpg"},
- row:{f:"row.jpg",q:"Búscala en el gimnasio:",n:"máquina de remo en polea baja",alt:"Mujer sentada en una máquina de remo en polea baja tirando de un agarre en V",cr:"U.S. Air Force, Greydon Furstenau · dominio público",u:"https://commons.wikimedia.org/wiki/File:Discipline_in_motion,_Incirlik_Airman_inspires_others_through_fitness_(9444778).jpg"},
- curl:{f:"mancuernas.jpg",q:"Necesitas:",n:"mancuernas",alt:"Estante con mancuernas de distintos pesos",cr:"Santeri Viinamäki · CC BY-SA 4.0",u:"https://commons.wikimedia.org/wiki/File:Dumbbells_on_rack_20180112.jpg"}
+ kb:{f:"kb.jpg",q:"Búscala en el gimnasio:",n:"máquina de poleas, con la polea abajo y una tobillera",alt:"Mujer en una máquina de poleas con el cable de la polea baja enganchado a una tobillera, llevando la pierna hacia atrás"},
+ row:{f:"row.jpg",q:"Búscala en el gimnasio:",n:"máquina de remo en polea baja",alt:"Mujer sentada en una máquina de remo en polea baja tirando de un agarre en V"},
+ curl:{f:"mancuernas.jpg",q:"Necesitas:",n:"mancuernas",alt:"Estante con mancuernas de distintos pesos"}
 };
 
 /* ---------- figure engine: side-view stick figure with 2-bone IK ---------- */
@@ -549,10 +513,11 @@ function persist(){
   paintStore();return store==="ok"}
 function paintStore(){
   const b=$("storeBox");
-  if(store==="ok"){b.className="store ok";b.textContent="Guardado activo: los registros se conservan en este navegador al recargar o volver a abrir la página. Solo en este dispositivo."}
+  b.hidden=store==="ok"&&!rescued;
+  if(store==="ok"){b.className="store ok";b.textContent=""}
   else{b.className="store warn";b.textContent="Este navegador no deja guardar datos aquí. Lo que apuntes solo dura mientras la página esté abierta. Exporta una copia (JSON) antes de cerrarla."}
-  if(rescued){b.textContent+=" Había datos antiguos que no se podían leer; se han apartado en el navegador sin borrarlos."}
-  document.querySelectorAll(".local").forEach(p=>p.textContent=store==="ok"?"Se guarda en este navegador y este dispositivo; no se sincroniza con otros. Haz copias en «Mi progreso».":"Ahora mismo no se puede guardar de forma permanente: exporta una copia en «Mi progreso» antes de cerrar.")}
+  if(rescued){b.textContent+=(b.textContent?" ":"")+"Había datos antiguos que no se podían leer; se han apartado en el navegador sin borrarlos."}
+  document.querySelectorAll(".local").forEach(p=>{p.hidden=store==="ok";p.textContent=store==="ok"?"":"Ahora mismo no se puede guardar de forma permanente: exporta una copia en «Mi progreso» antes de cerrar."})}
 
 const byEx=k=>recs.filter(r=>r.ex===k).sort(cmpRec);
 const lastOf=k=>{const l=byEx(k);return l[l.length-1]};
@@ -566,19 +531,16 @@ function fotoHtml(k){
   const p=FOTO[k];if(!p)return"";
   return`<figure class="maq" id="maq-${k}"><figcaption>${esc(p.q)} <b>${esc(p.n)}</b></figcaption>`
    +`<div class="maq-ph"><img class="maq-img" src="img/maquinas/${esc(p.f)}" alt="${esc(p.alt)}" loading="lazy" decoding="async"></div>`
-   +(p.cr?`<small class="maq-cr">${p.u?`<a href="${esc(p.u)}" target="_blank" rel="noopener noreferrer">Foto: ${esc(p.cr)}</a>`:`Foto: ${esc(p.cr)}`}</small>`:"")
    +`</figure>`}
 const card=(e,i)=>`<article class="ex" id="ex-${e.k}">
-<div class="fig"><svg viewBox="0 0 240 170" preserveAspectRatio="xMidYMid meet" data-a="${e.a}" role="img" aria-label="Esquema animado: ${esc(e.n)}"></svg><span class="num">${i+1}</span><span class="esq">Esquema del movimiento</span></div>
+<div class="fig"><svg viewBox="0 0 240 170" preserveAspectRatio="xMidYMid meet" data-a="${e.a}" role="img" aria-label="Esquema animado: ${esc(e.n)}"></svg><span class="num">${i+1}</span></div>
 <div class="body">
- <h3>${esc(e.n)}</h3><div class="alt">${esc(e.alt)}</div>
+ <h3>${esc(e.n)}</h3>
  <div class="rx"><strong>${e.s} × ${e.lo}–${e.hi}</strong><span>${esc(e.rest)}</span></div>
  ${fotoHtml(e.k)}
- <div class="mus">Trabaja: ${esc(e.m)}</div>
  <div class="last" id="last-${e.k}">Todavía no hay registros de este ejercicio.</div>
  <div class="tip" id="tip-${e.k}" hidden>¡Muy bien! Has completado el máximo de repeticiones. Puedes probar a subir ligeramente el peso la próxima vez.</div>
  <a class="vid" href="${e.url}" target="_blank" rel="noopener noreferrer">Ver cómo se hace</a>
- <div class="vsub">Vídeo de demostración en MuscleWiki${e.vnote?". "+esc(e.vnote):""}</div>
  <details class="dd2 log" id="log-${e.k}"><summary><span>Registrar ejercicio</span></summary>
  <form class="lf" data-k="${e.k}" novalidate autocomplete="off">
   <label class="row"><span>Fecha</span><input id="dt-${e.k}" type="date" required><small></small></label>

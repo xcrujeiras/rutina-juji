@@ -1,8 +1,8 @@
 # Créditos de las fotos
 
-Todas las fotos de `img/maquinas/` vienen de Wikimedia Commons y tienen licencia libre. Se han recortado y reducido para el móvil; el contenido no se ha cambiado.
+Las fotos de la tabla vienen de Wikimedia Commons y tienen licencia libre. Se han recortado y reducido para el móvil; el contenido no se ha cambiado.
 
-Las que tienen licencia CC BY o CC BY-SA muestran además una línea pequeña bajo la foto en su tarjeta («Foto: autor · licencia»), que enlaza a la página original.
+La app no muestra créditos bajo las fotos; la atribución que piden las licencias CC BY y CC BY-SA está en este archivo.
 
 | Archivo | Ejercicios | Autor | Licencia | Original |
 |---|---|---|---|---|
@@ -22,9 +22,9 @@ Resumen por foto:
 - **kb.jpg** · Autor: Nenad Stojkovic · Licencia: CC BY 2.0 · Original: https://commons.wikimedia.org/wiki/File:The_gym_girl_is_pulling_weight_with_her_leg_muscle.jpg
 - **row.jpg** · Autor: U.S. Air Force (Senior Airman Greydon Furstenau) · Licencia: dominio público · Original: https://commons.wikimedia.org/wiki/File:Discipline_in_motion,_Incirlik_Airman_inspires_others_through_fitness_(9444778).jpg
 
-## Ejercicios sin foto
+## Imágenes aportadas por el propietario del repositorio
 
-- **Hip thrust en máquina** (`ht.jpg`) y **Curl femoral sentado** (`lc.jpg`): no hay en Wikimedia Commons ninguna foto con licencia libre que muestre claramente esas máquinas (solo dibujos o máquinas distintas). La tarjeta indica qué máquina buscar, pero no enseña foto. Si se sube una foto con ese nombre a `img/maquinas/`, aparecerá sola (ver el README).
+- **ht.jpg** (Hip thrust en máquina) y **lc.jpg** (Curl femoral sentado): imágenes de producto aportadas por el propietario del repositorio, que decidió usarlas. No vienen de Wikimedia Commons y no se conoce su licencia. Si se sustituyen por fotos propias hechas en el gimnasio, basta con subirlas con el mismo nombre (ver el README).
 
 ## Otros
 
