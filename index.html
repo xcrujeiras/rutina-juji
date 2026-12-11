@@ -2,11 +2,17 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f8d9d2">
 <meta name="description" content="Rutina de gimnasio para principiantes: dos entrenamientos alternos, vídeos de técnica, registro de cargas e historial de progreso.">
 <title>Rutina Juji</title>
-<meta name="claude:search" content="Rutina de gimnasio para principiantes centrada en glúteo y pierna, con espalda, pecho, hombro y brazo. Dos entrenos (A y B) con cada ejercicio animado, enlace a un vídeo de demostración y un registro para apuntar peso, repeticiones y fecha. Incluye historial, gráfico de evolución del peso por ejercicio, aviso de cuándo subir peso, marcar sesiones como terminadas y copias de seguridad en CSV o JSON. Parecida a una ficha de gimnasio o una app sencilla de registro de entrenos.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rutina Juji">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -22,9 +28,9 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom,0px)}
 h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow","Helvetica Neue",sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
-.band{padding-block:clamp(18px,3.5vw,44px);padding-left:max(4vw,14px);padding-right:max(4vw,14px)}
+.band{padding-block:clamp(18px,3.5vw,44px);padding-left:max(4vw,14px,env(safe-area-inset-left,0px));padding-right:max(4vw,14px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1180px;margin:0 auto}
 a{color:inherit}
 button,input,select{font:inherit;color:inherit}
@@ -36,17 +42,18 @@ button,input,select{font:inherit;color:inherit}
 <body>
 
 <style>
-.top{background:var(--band);background:linear-gradient(125deg,var(--band),color-mix(in srgb,var(--coral) 18%,var(--band)));padding-block:26px 24px}
+.top{background:var(--band);background:linear-gradient(125deg,var(--band),color-mix(in srgb,var(--coral) 18%,var(--band)));padding-block:26px 24px;padding-top:calc(26px + env(safe-area-inset-top,0px))}
 .top h1{font-size:clamp(42px,8vw,64px);letter-spacing:-.035em}
 .top p{margin:6px 0 0;max-width:35em;font-size:15px;opacity:.9}
-.nav{position:sticky;top:0;z-index:10;background:var(--bg);background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px max(4vw,14px);box-shadow:0 5px 18px #281b270d}
+.nav{position:sticky;top:0;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px max(4vw,14px,env(safe-area-inset-right,0px)) 8px max(4vw,14px,env(safe-area-inset-left,0px));box-shadow:0 5px 18px #281b270d}
 .nav .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:620px;margin:0}
+body::before{content:"";position:fixed;z-index:11;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);pointer-events:none}
 .nb{min-height:44px;border-radius:14px;border:0;background:transparent;font-weight:600;font-size:14px;cursor:pointer;touch-action:manipulation}
 .nb[aria-selected=true]{background:var(--ink);color:var(--bg)}
 </style>
 <header class="band top"><div class="wrap">
   <h1>Rutina Juji</h1>
-  <p>Glúteo y pierna primero, con algo de espalda, pecho, hombro y brazo. Dos entrenos, A y B, que se van alternando.</p>
+  <p>Glúteo y pierna primero, con algo de espalda y brazo. Dos entrenos, A y B, que se van alternando.</p>
 </div></header>
 <nav class="nav" aria-label="Secciones"><div class="wrap" role="tablist">
   <button class="nb" role="tab" id="n-entreno" data-v="entreno" type="button">Entreno</button>
@@ -78,6 +85,15 @@ main.band{padding-top:20px}
 .rx{display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center}
 .rx strong{font:700 25px/1 "Barlow Condensed","Arial Narrow",sans-serif;background:var(--sun);color:#2a1426;padding:4px 9px;border-radius:8px;white-space:nowrap}
 .rx span{font-size:12px;color:var(--soft)}
+.maq{margin:0;display:grid;gap:6px}
+.maq figcaption{font-size:12.5px;color:var(--soft)}
+.maq figcaption b{color:var(--ink);font-weight:600}
+.maq-ph{position:relative;aspect-ratio:4/3;width:100%;border-radius:11px;overflow:hidden;background:var(--figbg)}
+@supports not (aspect-ratio:1){.maq-ph{height:0;padding-top:75%}}
+.maq-ph img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.maq-cr{font-size:10.5px;line-height:1.3;color:var(--soft);margin-top:-2px}
+.maq-cr a{color:inherit}
+.maq.sin-foto .maq-ph,.maq.sin-foto .maq-cr{display:none}
 .mus{font-size:12px;display:flex;gap:8px;align-items:baseline}
 .mus::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--coral);transform:translateY(1px)}
 .last{font-size:12.5px;background:var(--figbg);border-radius:10px;padding:8px 10px}
@@ -281,6 +297,7 @@ td.up{font-weight:600;color:var(--coral)}
       <li>Primero la técnica, luego el peso.</li>
       <li>Si notas un dolor agudo o en una articulación, para ese ejercicio.</li>
       <li>Duerme bien y come lo suficiente: ahí también se nota el progreso.</li>
+      <li>Las máquinas cambian de un gimnasio a otro: si no encuentras una, pregunta al monitor por su nombre.</li>
     </ul>
   </div>
   <div class="panel">
@@ -324,12 +341,6 @@ A:[
  vol:"Sube la barra despacio hasta estirar los brazos.",
  err:["Echarte muy hacia atrás para tirar con impulso.","Bajar la barra por detrás de la cabeza."],
  url:MW+"machine-pulldown?model=f"},
-{k:"cp",n:"Press de pecho en máquina",alt:"Máquina de press sentado",m:"Pecho y parte de atrás del brazo",s:2,lo:10,hi:12,rest:"Descanso 90 s",a:"cp",
- ini:"Ajusta el asiento para que las asas queden a la altura de la mitad del pecho. Espalda apoyada y pies en el suelo.",
- mov:"Empuja las asas hacia delante hasta casi estirar los brazos.",
- vol:"Vuelve despacio hasta que las manos queden cerca del pecho.",
- err:["Despegar la espalda del respaldo.","Subir los hombros hacia las orejas."],
- url:MW+"machine-chest-press?model=f"},
 {k:"abd",n:"Abducción de cadera",alt:"Máquina de abductores",m:"Glúteo medio (lateral y parte alta del glúteo)",s:2,lo:15,hi:20,rest:"Descanso 60 s",a:"abd",
  ini:"Siéntate con la espalda apoyada y los acolchados por fuera de las rodillas. Sujeta las asas.",
  mov:"Abre las piernas todo lo que puedas y aguanta 1 segundo. Si te inclinas un poco hacia delante, lo notarás más en el glúteo.",
@@ -362,12 +373,6 @@ B:[
  vol:"Estira los brazos despacio sin encorvar la espalda.",
  err:["Balancear el cuerpo adelante y atrás.","Encorvar la espalda al estirar los brazos."],
  url:MW+"machine-seated-cable-row?model=f"},
-{k:"sp",n:"Press de hombros en máquina",alt:"Máquina de press vertical",m:"Hombros",s:2,lo:10,hi:12,rest:"Descanso 90 s",a:"sp",
- ini:"Ajusta el asiento para que las asas queden a la altura de los hombros. Espalda apoyada en el respaldo.",
- mov:"Empuja las asas hacia arriba hasta casi estirar los brazos.",
- vol:"Baja despacio hasta que las manos vuelvan a la altura de los hombros.",
- err:["Arquear la espalda y despegarla del respaldo.","Estirar los codos de golpe arriba."],
- url:MW+"machine-neutral-overhead-press?model=f"},
 {k:"curl",n:"Curl de bíceps",alt:"Con mancuernas",m:"Parte delantera del brazo",s:2,lo:12,hi:15,rest:"Descanso 60 s",a:"curl",
  ini:"De pie, con una mancuerna en cada mano, brazos estirados y codos pegados al cuerpo.",
  mov:"Dobla los codos y sube las mancuernas hacia los hombros, con las palmas mirando hacia arriba.",
@@ -377,6 +382,39 @@ B:[
 ]};
 const ALL=[...EX.A.map(e=>({...e,d:"A"})),...EX.B.map(e=>({...e,d:"B"}))];
 const BYK=Object.fromEntries(ALL.map(e=>[e.k,e]));
+/* Ejercicios retirados de la rutina. Sus registros antiguos se conservan:
+   se cargan, se importan, se ven en el historial, se pueden editar y borrar,
+   salen en CSV/JSON y en el gráfico, pero no tienen tarjeta ni cuentan en la sesión. */
+const RETIRED=[
+{k:"cp",d:"A",n:"Press de pecho en máquina",alt:"Máquina de press sentado",m:"Pecho y parte de atrás del brazo",s:2,lo:10,hi:12,rest:"Descanso 90 s",a:"cp",
+ ini:"Ajusta el asiento para que las asas queden a la altura de la mitad del pecho. Espalda apoyada y pies en el suelo.",
+ mov:"Empuja las asas hacia delante hasta casi estirar los brazos.",
+ vol:"Vuelve despacio hasta que las manos queden cerca del pecho.",
+ err:["Despegar la espalda del respaldo.","Subir los hombros hacia las orejas."],
+ url:MW+"machine-chest-press?model=f"},
+{k:"sp",d:"B",n:"Press de hombros en máquina",alt:"Máquina de press vertical",m:"Hombros",s:2,lo:10,hi:12,rest:"Descanso 90 s",a:"sp",
+ ini:"Ajusta el asiento para que las asas queden a la altura de los hombros. Espalda apoyada en el respaldo.",
+ mov:"Empuja las asas hacia arriba hasta casi estirar los brazos.",
+ vol:"Baja despacio hasta que las manos vuelvan a la altura de los hombros.",
+ err:["Arquear la espalda y despegarla del respaldo.","Estirar los codos de golpe arriba."],
+ url:MW+"machine-neutral-overhead-press?model=f"}
+];
+const RBYK=Object.fromEntries(RETIRED.map(e=>[e.k,e]));
+const XK=k=>BYK[k]||RBYK[k]||null; /* cualquier ejercicio conocido, activo o retirado */
+const RET_TAG="(ya no está en la rutina)";
+/* Foto de la máquina o el material: se lee de img/maquinas/<f>. Para cambiarla basta con subir otra foto con el mismo nombre. */
+const FOTO={
+ ht:{f:"ht.jpg",q:"Búscala en el gimnasio:",n:"máquina de hip thrust",alt:"Máquina de hip thrust: asiento bajo con un acolchado que va sobre la cadera"},
+ sq:{f:"mancuernas.jpg",q:"Necesitas:",n:"mancuernas",alt:"Estante con mancuernas de distintos pesos",cr:"Santeri Viinamäki · CC BY-SA 4.0",u:"https://commons.wikimedia.org/wiki/File:Dumbbells_on_rack_20180112.jpg"},
+ rdl:{f:"mancuernas.jpg",q:"Necesitas:",n:"mancuernas",alt:"Estante con mancuernas de distintos pesos",cr:"Santeri Viinamäki · CC BY-SA 4.0",u:"https://commons.wikimedia.org/wiki/File:Dumbbells_on_rack_20180112.jpg"},
+ lat:{f:"lat.jpg",q:"Búscala en el gimnasio:",n:"máquina de jalón (polea alta)",alt:"Máquina de jalón: asiento, rodillo para sujetar los muslos y barra larga colgada de una polea alta",cr:"Santeri Viinamäki · CC BY-SA 4.0",u:"https://commons.wikimedia.org/wiki/File:Lat_pulldown_machine_20180112.jpg"},
+ abd:{f:"abd.jpg",q:"Búscala en el gimnasio:",n:"máquina de abductores",alt:"Máquina de abductores: asiento con respaldo y acolchados a los lados de las rodillas",cr:"Teemeah · CC BY-SA 4.0",u:"https://commons.wikimedia.org/wiki/File:Hip_abductor_machine.jpg"},
+ lp:{f:"lp.jpg",q:"Búscala en el gimnasio:",n:"prensa de piernas inclinada",alt:"Prensa de piernas inclinada: asiento reclinado y plataforma para los pies",cr:"Teemeah · CC BY-SA 4.0",u:"https://commons.wikimedia.org/wiki/File:Leg_press_machine.jpg"},
+ lc:{f:"lc.jpg",q:"Búscala en el gimnasio:",n:"máquina de curl femoral sentado",alt:"Máquina de curl femoral sentado: rodillo sobre los muslos y otro detrás de los tobillos"},
+ kb:{f:"kb.jpg",q:"Búscala en el gimnasio:",n:"máquina de poleas, con la polea abajo y una tobillera",alt:"Mujer en una máquina de poleas con el cable de la polea baja enganchado a una tobillera, llevando la pierna hacia atrás",cr:"Nenad Stojkovic · CC BY 2.0",u:"https://commons.wikimedia.org/wiki/File:The_gym_girl_is_pulling_weight_with_her_leg_muscle.jpg"},
+ row:{f:"row.jpg",q:"Búscala en el gimnasio:",n:"máquina de remo en polea baja",alt:"Mujer sentada en una máquina de remo en polea baja tirando de un agarre en V",cr:"U.S. Air Force, Greydon Furstenau · dominio público",u:"https://commons.wikimedia.org/wiki/File:Discipline_in_motion,_Incirlik_Airman_inspires_others_through_fitness_(9444778).jpg"},
+ curl:{f:"mancuernas.jpg",q:"Necesitas:",n:"mancuernas",alt:"Estante con mancuernas de distintos pesos",cr:"Santeri Viinamäki · CC BY-SA 4.0",u:"https://commons.wikimedia.org/wiki/File:Dumbbells_on_rack_20180112.jpg"}
+};
 
 /* ---------- figure engine: side-view stick figure with 2-bone IK ---------- */
 const L={t:46,th:34,sh:32,ua:24,fa:22,ft:10,hd:15};
@@ -479,7 +517,7 @@ let store="unknown"; /* "ok" = written and read back, "fail" = only in memory */
 let rescued=false;
 function cleanRec(r){
   if(!r||typeof r!=="object")return{err:"formato"};
-  if(!BYK[r.ex])return{err:"ejercicio"};
+  const x=XK(r.ex);if(!x)return{err:"ejercicio"};
   if(!isDate(r.date))return{err:"fecha"};
   const kg=Number(r.kg);
   if(!(Number.isFinite(kg)&&kg>=0&&kg<=500))return{err:"peso"};
@@ -487,7 +525,7 @@ function cleanRec(r){
   const reps=r.reps.map(Number);
   if(reps.some(n=>!Number.isInteger(n)||n<0||n>100))return{err:"reps"};
   const id=typeof r.id==="string"&&r.id.length>0&&r.id.length<=60?r.id:null;
-  return{rec:{id,ts:Number.isFinite(Number(r.ts))?Number(r.ts):0,date:r.date,day:BYK[r.ex].d,ex:r.ex,kg:Math.round(kg*100)/100,reps}}}
+  return{rec:{id,ts:Number.isFinite(Number(r.ts))?Number(r.ts):0,date:r.date,day:x.d,ex:r.ex,kg:Math.round(kg*100)/100,reps}}}
 function cleanSes(s){
   if(!s||typeof s!=="object"||!isDate(s.date)||(s.day!=="A"&&s.day!=="B"))return null;
   return{id:typeof s.id==="string"&&s.id?s.id.slice(0,60):newId(),date:s.date,day:s.day,ts:Number(s.ts)||0}}
@@ -522,11 +560,20 @@ const maxed=(r,e)=>!!r&&r.reps.length>=e.s&&r.reps.slice(0,e.s).every(n=>n>=e.hi
 const repTxt=(r,e)=>`${r.reps.join(" / ")} ${e.leg?"repeticiones por pierna":"repeticiones"}`;
 
 /* ---------- cards ---------- */
+/* Foto de la máquina: si no carga (no existe o no hay conexión), se oculta sin dejar hueco */
+document.addEventListener("error",ev=>{const t=ev.target;if(t&&t.classList&&t.classList.contains("maq-img")){const f=t.closest(".maq");if(f)f.classList.add("sin-foto")}},true);
+function fotoHtml(k){
+  const p=FOTO[k];if(!p)return"";
+  return`<figure class="maq" id="maq-${k}"><figcaption>${esc(p.q)} <b>${esc(p.n)}</b></figcaption>`
+   +`<div class="maq-ph"><img class="maq-img" src="img/maquinas/${esc(p.f)}" alt="${esc(p.alt)}" loading="lazy" decoding="async"></div>`
+   +(p.cr?`<small class="maq-cr">${p.u?`<a href="${esc(p.u)}" target="_blank" rel="noopener noreferrer">Foto: ${esc(p.cr)}</a>`:`Foto: ${esc(p.cr)}`}</small>`:"")
+   +`</figure>`}
 const card=(e,i)=>`<article class="ex" id="ex-${e.k}">
 <div class="fig"><svg viewBox="0 0 240 170" preserveAspectRatio="xMidYMid meet" data-a="${e.a}" role="img" aria-label="Esquema animado: ${esc(e.n)}"></svg><span class="num">${i+1}</span><span class="esq">Esquema del movimiento</span></div>
 <div class="body">
  <h3>${esc(e.n)}</h3><div class="alt">${esc(e.alt)}</div>
  <div class="rx"><strong>${e.s} × ${e.lo}–${e.hi}</strong><span>${esc(e.rest)}</span></div>
+ ${fotoHtml(e.k)}
  <div class="mus">Trabaja: ${esc(e.m)}</div>
  <div class="last" id="last-${e.k}">Todavía no hay registros de este ejercicio.</div>
  <div class="tip" id="tip-${e.k}" hidden>¡Muy bien! Has completado el máximo de repeticiones. Puedes probar a subir ligeramente el peso la próxima vez.</div>
@@ -622,7 +669,7 @@ function showView(v){
 function showDay(d){
   ui.d=d;saveUi();
   for(const x of ["A","B"]){$("t"+x).setAttribute("aria-selected",x===d);$("g"+x).hidden=x!==d}
-  $("routineNote").textContent=d==="A"?"Día A · Prioridad glúteo y pierna, con un ejercicio de espalda y otro de pecho. Hazlos en orden y registra cada ejercicio al terminar.":"Día B · Prioridad pierna y glúteo, con espalda, hombros y bíceps. Hazlos en orden y registra cada ejercicio al terminar.";
+  $("routineNote").textContent=d==="A"?"Día A · Prioridad glúteo y pierna, con un ejercicio de espalda. Hazlos en orden y registra cada ejercicio al terminar.":"Día B · Prioridad pierna y glúteo, con espalda y bíceps. Hazlos en orden y registra cada ejercicio al terminar.";
   paintDone()}
 /* Distinct exercises of that day (A or B) with at least one record on that date */
 const doneEx=(date,day)=>new Set(recs.filter(r=>r.date===date&&r.day===day&&BYK[r.ex]&&BYK[r.ex].d===day).map(r=>r.ex)).size;
@@ -654,7 +701,13 @@ window.addEventListener("storage",ev=>{if(ev.key===KEY){recs=[];sessions=[];load
 
 /* ---------- progress: chart keeps every record, same day included ---------- */
 const exSel=$("exSel");
-exSel.innerHTML=["A","B"].map(d=>`<optgroup label="Día ${d}">${EX[d].map(e=>`<option value="${e.k}">${esc(e.n)}</option>`).join("")}</optgroup>`).join("");
+let exSelKey=null;
+function fillExSel(){
+  const ret=RETIRED.filter(e=>recs.some(r=>r.ex===e.k)),key=ret.map(e=>e.k).join(",");
+  if(key===exSelKey)return;exSelKey=key;
+  exSel.innerHTML=["A","B"].map(d=>`<optgroup label="Día ${d}">${EX[d].map(e=>`<option value="${e.k}">${esc(e.n)}</option>`).join("")}</optgroup>`).join("")
+   +(ret.length?`<optgroup label="Ejercicios anteriores">${ret.map(e=>`<option value="${e.k}">${esc(e.n)} ${RET_TAG}</option>`).join("")}</optgroup>`:"")}
+fillExSel();
 exSel.onchange=()=>{ui.ex=exSel.value;saveUi();paintProgress()};
 const chartBox=$("chart"),svg=chartBox.querySelector("svg");
 function drawChart(){
@@ -678,8 +731,9 @@ function drawChart(){
   svg.innerHTML=s}
 const chartRO=new ResizeObserver(()=>drawChart());chartRO.observe(svg);
 function paintProgress(){
-  if(!BYK[ui.ex])ui.ex="ht";exSel.value=ui.ex;
-  const e=BYK[ui.ex],list=byEx(ui.ex);
+  fillExSel();
+  if(!BYK[ui.ex]&&!(RBYK[ui.ex]&&byEx(ui.ex).length))ui.ex="ht";exSel.value=ui.ex;
+  const e=XK(ui.ex),list=byEx(ui.ex);
   $("evoEmpty").hidden=!!list.length;chartBox.hidden=!list.length;
   $("pts").innerHTML=[...list].reverse().map(r=>`<li><span>${esc(fd(r.date))} · <b>${esc(kgf(r.kg))} kg</b></span><span>${esc(r.reps.join(" / "))}${e.leg?" por pierna":""}</span></li>`).join("");
   drawChart();
@@ -690,15 +744,16 @@ function paintProgress(){
   const openSet=new Set([...document.querySelectorAll("#hist details[open]")].map(d=>d.dataset.g));
   $("histEmpty").hidden=!!gs.length;
   $("hist").innerHTML=gs.map(([g,rs],i)=>{const[date,day]=g.split("|");
-    const order=EX[day].map(x=>x.k);rs.sort((a,b)=>order.indexOf(a.ex)-order.indexOf(b.ex)||a.ts-b.ts);
+    const order=EX[day].map(x=>x.k),pos=k=>{const i=order.indexOf(k);return i<0?order.length:i};rs.sort((a,b)=>pos(a.ex)-pos(b.ex)||a.ts-b.ts);
     const fin=sessions.some(s=>s.date===date&&s.day===day);
     const op=openSet.size?openSet.has(g):i===0;
     return`<details class="ses" data-g="${esc(g)}" ${op?"open":""}><summary><span><i class="d ${day==="B"?"b":""}">${esc(day)}</i><span>${esc(fd(date,{weekday:"long",day:"numeric",month:"long"}))}</span><small>${doneEx(date,day)} de ${EX[day].length} ejercicios${rs.length!==doneEx(date,day)?` · ${rs.length} registros`:""}${fin?'<br><span class="fin">Sesión terminada</span>':""}</small></span></summary>
     ${rs.map(r=>r.id===editId?editForm(r):recRow(r)).join("")}</details>`}).join("")}
-function recRow(r){const x=BYK[r.ex];return`<div class="rec"><span>${esc(x.n)}</span><span class="w">${esc(kgf(r.kg))} kg · ${esc(r.reps.join(" / "))} ${x.leg?"reps por pierna":"reps"}</span><span class="acts"><button type="button" class="btn" data-edit="${esc(r.id)}">Editar</button><button type="button" class="btn" data-del="${esc(r.id)}">Eliminar</button></span></div>`}
+function recRow(r){const x=XK(r.ex);return`<div class="rec"><span>${esc(x.n)}${RBYK[r.ex]?" "+RET_TAG:""}</span><span class="w">${esc(kgf(r.kg))} kg · ${esc(r.reps.join(" / "))} ${x.leg?"reps por pierna":"reps"}</span><span class="acts"><button type="button" class="btn" data-edit="${esc(r.id)}">Editar</button><button type="button" class="btn" data-del="${esc(r.id)}">Eliminar</button></span></div>`}
 function editForm(r){
-  const opts=["A","B"].map(d=>`<optgroup label="Día ${d}">${EX[d].map(e=>`<option value="${e.k}" ${e.k===r.ex?"selected":""}>${esc(e.n)}</option>`).join("")}</optgroup>`).join("");
-  const unit=BYK[r.ex].leg?"reps/pierna":"reps";
+  const opts=["A","B"].map(d=>`<optgroup label="Día ${d}">${EX[d].map(e=>`<option value="${e.k}" ${e.k===r.ex?"selected":""}>${esc(e.n)}</option>`).join("")}</optgroup>`).join("")
+   +(RBYK[r.ex]?`<optgroup label="Ejercicios anteriores"><option value="${r.ex}" selected>${esc(RBYK[r.ex].n)} ${RET_TAG}</option></optgroup>`:"");
+  const unit=XK(r.ex).leg?"reps/pierna":"reps";
   return`<form class="edf" id="edf" data-id="${esc(r.id)}" novalidate autocomplete="off">
   <p class="edt">Editar registro</p>
   <label class="row wide"><span>Ejercicio</span><select id="ed-ex" class="sel">${opts}</select></label>
@@ -723,7 +778,7 @@ $("hist").addEventListener("click",ev=>{
   recs=recs.filter(r=>r.id!==b.dataset.del);const ok=persist();paintAll();
   setMsg(bkMsg,ok?"ok":"warn",ok?"Registro eliminado.":"Registro eliminado solo de forma temporal: este navegador no deja guardar el cambio.")});
 
-$("hist").addEventListener("change",ev=>{if(ev.target.id==="ed-ex"){const u=BYK[ev.target.value].leg?"reps/pierna":"reps";document.querySelectorAll(".ed-u").forEach(x=>x.textContent=u)}});
+$("hist").addEventListener("change",ev=>{if(ev.target.id==="ed-ex"){const u=XK(ev.target.value).leg?"reps/pierna":"reps";document.querySelectorAll(".ed-u").forEach(x=>x.textContent=u)}});
 $("hist").addEventListener("submit",ev=>{
   const f=ev.target.closest("#edf");if(!f)return;
   ev.preventDefault();
@@ -731,7 +786,7 @@ $("hist").addEventListener("submit",ev=>{
   f.querySelectorAll("input,select").forEach(x=>x.removeAttribute("aria-invalid"));
   if(i<0){setMsg(msg,"err","Este registro ya no existe. Cancela y vuelve a abrir el historial.");return}
   const ex=$("ed-ex").value;
-  if(!BYK[ex]){setMsg(msg,"err","Elige un ejercicio de la lista.");return}
+  if(!BYK[ex]&&!(RBYK[ex]&&ex===recs[i].ex)){setMsg(msg,"err","Elige un ejercicio de la lista.");return}
   const v=validateEntry($("ed-dt").value,$("ed-kg").value,[1,2,3].map(n=>$("ed-r"+n).value),true);
   if(v.err){const fld=$("ed-"+v.field);if(fld)fld.setAttribute("aria-invalid","true");setMsg(msg,"err",v.err);return}
   const old=recs[i];
@@ -741,7 +796,7 @@ $("hist").addEventListener("submit",ev=>{
   const ok=persist();
   editId=null;
   paintAll();
-  const x=BYK[c.rec.ex];
+  const x=XK(c.rec.ex);
   setMsg(histMsg(),ok?"ok":"warn",ok?`Cambios guardados en este dispositivo: ${x.n}, ${fd(c.rec.date)} · ${kgf(c.rec.kg)} kg · ${c.rec.reps.join(" / ")}.`:"Cambios aplicados solo de forma temporal: este navegador no deja guardar, y se perderán al cerrar la página. Exporta una copia.")});
 
 /* ---------- backup ---------- */
@@ -754,6 +809,11 @@ async function offer(name,data,mime){
       if(c==="declined"){setMsg(bkMsg,"warn","Descarga cancelada.");return}
       if(c==="host_unavailable"){setMsg(bkMsg,"warn","Esta app no puede guardar archivos. Abre la página en Safari, Chrome o en un ordenador para exportar.");return}
       if(c==="rate_limited"){setMsg(bkMsg,"warn","Espera un momento y vuelve a intentarlo.");return}}}
+  /* iPhone: el menú de compartir de iOS permite guardar el archivo en Archivos o enviarlo. Si no se puede, descarga normal. */
+  let file=null;
+  try{if(typeof File==="function"&&navigator.canShare&&navigator.share){file=new File([data],name,{type:mime.split(";")[0]});if(!navigator.canShare({files:[file]}))file=null}}catch(e){file=null}
+  if(file){try{await navigator.share({files:[file]});setMsg(bkMsg,"ok","Archivo listo: "+name);return}
+    catch(e){if(e&&e.name==="AbortError"){setMsg(bkMsg,"warn","Exportación cancelada.");return}}}
   try{const url=URL.createObjectURL(new Blob([data],{type:mime}));const a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);setMsg(bkMsg,"ok","Descarga iniciada: "+name)}
   catch(e){setMsg(bkMsg,"err","No se ha podido descargar el archivo desde aquí.")}}
 const newestFirst=()=>[...recs].sort((a,b)=>-cmpRec(a,b));
@@ -761,7 +821,7 @@ function csvCell(v){const s=String(v);return/[;"\r\n]/.test(s)?'"'+s.replace(/"/
 $("bCsv").onclick=()=>{
   if(!recs.length){setMsg(bkMsg,"warn","Todavía no hay registros que exportar.");return}
   const rows=[["Fecha","Día","Ejercicio","Peso (kg)","Serie 1","Serie 2","Serie 3","Repeticiones por pierna"]];
-  for(const r of newestFirst()){const e=BYK[r.ex];rows.push([pd(r.date).toLocaleDateString("es-ES"),r.day,e.n,kgf(r.kg),r.reps[0]??"",r.reps[1]??"",r.reps[2]??"",e.leg?"Sí":"No"])}
+  for(const r of newestFirst()){const e=XK(r.ex);rows.push([pd(r.date).toLocaleDateString("es-ES"),r.day,e.n,kgf(r.kg),r.reps[0]??"",r.reps[1]??"",r.reps[2]??"",e.leg?"Sí":"No"])}
   offer(`rutina-juji-entrenamientos-${today()}.csv`,"﻿sep=;\r\n"+rows.map(r=>r.map(csvCell).join(";")).join("\r\n"),"text/csv;charset=utf-8")};
 $("bJson").onclick=()=>{
   if(!recs.length&&!sessions.length){setMsg(bkMsg,"warn","Todavía no hay registros que guardar.");return}
@@ -815,10 +875,13 @@ else{
     requestAnimationFrame(loop)}}
 
 /* ---------- start ---------- */
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
 load();
 paintAll();
 showDay(ui.d==="B"?"B":"A");
 showView(location.hash.slice(1)||ui.v);
+/* Funcionar sin cobertura: un fallo aquí no afecta al resto de la app */
+try{if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 }
 </script>
 </body>
