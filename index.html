@@ -44,7 +44,6 @@ button,input,select{font:inherit;color:inherit}
 <style>
 .top{background:var(--band);background:linear-gradient(125deg,var(--band),color-mix(in srgb,var(--coral) 18%,var(--band)));padding-block:26px 24px;padding-top:calc(26px + env(safe-area-inset-top,0px))}
 .top h1{font-size:clamp(42px,8vw,64px);letter-spacing:-.035em}
-.top p{margin:6px 0 0;max-width:35em;font-size:15px;opacity:.9}
 .nav{position:sticky;top:0;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px max(4vw,14px,env(safe-area-inset-right,0px)) 8px max(4vw,14px,env(safe-area-inset-left,0px));box-shadow:0 5px 18px #281b270d}
 .nav .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:620px;margin:0}
 body::before{content:"";position:fixed;z-index:11;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);pointer-events:none}
@@ -53,7 +52,6 @@ body::before{content:"";position:fixed;z-index:11;top:0;left:0;right:0;height:en
 </style>
 <header class="band top"><div class="wrap">
   <h1>Rutina Juji</h1>
-  <p>Glúteo y pierna primero, con algo de espalda y brazo. Dos entrenos, A y B, que se van alternando.</p>
 </div></header>
 <nav class="nav" aria-label="Secciones"><div class="wrap" role="tablist">
   <button class="nb" role="tab" id="n-entreno" data-v="entreno" type="button">Entreno</button>
@@ -83,13 +81,18 @@ main.band{padding-top:20px}
 .rx{display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center}
 .rx strong{font:700 25px/1 "Barlow Condensed","Arial Narrow",sans-serif;background:var(--sun);color:#2a1426;padding:4px 9px;border-radius:8px;white-space:nowrap}
 .rx span{font-size:12px;color:var(--soft)}
-.maq{margin:0;display:grid;gap:6px}
-.maq figcaption{font-size:12.5px;color:var(--soft)}
-.maq figcaption b{color:var(--ink);font-weight:600}
-.maq-ph{position:relative;aspect-ratio:4/3;width:100%;border-radius:11px;overflow:hidden;background:var(--figbg)}
-@supports not (aspect-ratio:1){.maq-ph{height:0;padding-top:75%}}
-.maq-ph img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
-.maq.sin-foto .maq-ph{display:none}
+.vfoto{display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;border-radius:11px;border:1.5px solid var(--coral);background:transparent;color:var(--ink);font:inherit;font-weight:600;font-size:14px;cursor:pointer;touch-action:manipulation;margin-top:-4px}
+.vfoto::before{content:"";width:14px;height:11px;border:2px solid var(--coral);border-radius:3px;background:linear-gradient(135deg,transparent 55%,var(--coral) 55%)}
+.verfoto{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#140c12db;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));cursor:pointer}
+.verfoto[hidden]{display:none}
+.verfoto-in{position:relative;width:min(560px,100%);background:var(--card);border-radius:16px;padding:14px;display:grid;gap:10px}
+.verfoto-t{margin:0;padding-right:44px;font-size:14px;color:var(--soft)}
+.verfoto-t b{color:var(--ink);font-weight:600}
+.verfoto-ph{position:relative;aspect-ratio:4/3;width:100%;border-radius:11px;overflow:hidden;background:#fff}
+@supports not (aspect-ratio:1){.verfoto-ph{height:0;padding-top:75%}}
+.verfoto-ph img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.verfoto-err{margin:0;font-size:13px;color:var(--soft)}
+.verfoto-x{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--ink);font-size:28px;line-height:1;cursor:pointer}
 .last{font-size:12.5px;background:var(--figbg);border-radius:10px;padding:8px 10px}
 .last b{white-space:nowrap}
 .last.flash{outline:2px solid var(--ok)}
@@ -275,6 +278,15 @@ td.up{font-weight:600;color:var(--coral)}
     </table></div>
   </div>
 </div></section>
+
+<div class="verfoto" id="verfoto" role="dialog" aria-modal="true" aria-labelledby="verfoto-t" hidden>
+  <div class="verfoto-in">
+    <p class="verfoto-t" id="verfoto-t"></p>
+    <div class="verfoto-ph"><img id="verfoto-img" alt="" decoding="async"></div>
+    <p class="verfoto-err" id="verfoto-err" hidden>No se ha podido cargar la foto.</p>
+    <button type="button" class="verfoto-x" id="verfoto-x" aria-label="Cerrar">×</button>
+  </div>
+</div>
 
 <script>
 {
@@ -525,22 +537,34 @@ const maxed=(r,e)=>!!r&&r.reps.length>=e.s&&r.reps.slice(0,e.s).every(n=>n>=e.hi
 const repTxt=(r,e)=>`${r.reps.join(" / ")} ${e.leg?"repeticiones por pierna":"repeticiones"}`;
 
 /* ---------- cards ---------- */
-/* Foto de la máquina: si no carga (no existe o no hay conexión), se oculta sin dejar hueco */
-document.addEventListener("error",ev=>{const t=ev.target;if(t&&t.classList&&t.classList.contains("maq-img")){const f=t.closest(".maq");if(f)f.classList.add("sin-foto")}},true);
-function fotoHtml(k){
-  const p=FOTO[k];if(!p)return"";
-  return`<figure class="maq" id="maq-${k}"><figcaption>${esc(p.q)} <b>${esc(p.n)}</b></figcaption>`
-   +`<div class="maq-ph"><img class="maq-img" src="img/maquinas/${esc(p.f)}" alt="${esc(p.alt)}" loading="lazy" decoding="async"></div>`
-   +`</figure>`}
+/* Foto de la máquina: solo se abre al pulsar «Ver la máquina»; se cierra tocando la pantalla, la ✕ o Escape */
+let fotoBtn=null;
+function abrirFoto(k,btn){
+  const p=FOTO[k];if(!p)return;
+  const v=$("verfoto"),img=$("verfoto-img"),ph=img.parentNode,err=$("verfoto-err");
+  $("verfoto-t").innerHTML=`${esc(p.q)} <b>${esc(p.n)}</b>`;
+  ph.hidden=false;err.hidden=true;img.alt=p.alt;
+  const src="img/maquinas/"+p.f;
+  img.onerror=()=>{if(img.getAttribute("src")===src){ph.hidden=true;err.hidden=false}};
+  img.setAttribute("src",src);
+  fotoBtn=btn||null;v.hidden=false;document.documentElement.style.overflow="hidden";
+  $("verfoto-x").focus({preventScroll:true})}
+function cerrarFoto(){
+  const v=$("verfoto");if(v.hidden)return;
+  v.hidden=true;document.documentElement.style.overflow="";
+  if(fotoBtn)fotoBtn.focus({preventScroll:true});fotoBtn=null}
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-foto]");if(b)abrirFoto(b.dataset.foto,b)});
+$("verfoto").addEventListener("click",cerrarFoto);
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape")cerrarFoto()});
 const card=(e,i)=>`<article class="ex" id="ex-${e.k}">
 <div class="fig"><svg viewBox="0 0 240 170" preserveAspectRatio="xMidYMid meet" data-a="${e.a}" role="img" aria-label="Esquema animado: ${esc(e.n)}"></svg><span class="num">${i+1}</span></div>
 <div class="body">
  <h3>${esc(e.n)}</h3>
  <div class="rx"><strong>${e.s} × ${e.lo}–${e.hi}</strong><span>${esc(e.rest)}</span></div>
- ${fotoHtml(e.k)}
  <div class="last" id="last-${e.k}">Todavía no hay registros de este ejercicio.</div>
  <div class="tip" id="tip-${e.k}" hidden>¡Muy bien! Has completado el máximo de repeticiones. Puedes probar a subir ligeramente el peso la próxima vez.</div>
  <a class="vid" href="${e.url}" target="_blank" rel="noopener noreferrer">Ver cómo se hace</a>
+ ${FOTO[e.k]?`<button type="button" class="vfoto" data-foto="${e.k}">${FOTO[e.k].q==="Necesitas:"?"Ver qué necesitas":"Ver la máquina"}</button>`:""}
  <details class="dd2 log" id="log-${e.k}"><summary><span>Registrar ejercicio</span></summary>
  <form class="lf" data-k="${e.k}" novalidate autocomplete="off">
   <label class="row"><span>Fecha</span><input id="dt-${e.k}" type="date" required><small></small></label>

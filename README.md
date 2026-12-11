@@ -16,7 +16,7 @@ Es una página web que funciona como una app: se instala en la pantalla de inici
 
 ## Cambiar una foto por la de tu gimnasio (sin tocar el código)
 
-Cada tarjeta lee su foto de la carpeta `img/maquinas/`. Para cambiar una foto basta con subir otra **con el mismo nombre**:
+Cada tarjeta tiene un botón «Ver la máquina» (o «Ver qué necesitas») que abre su foto en grande; las fotos están en la carpeta `img/maquinas/`. Para cambiar una foto basta con subir otra **con el mismo nombre**:
 
 | Ejercicio | Archivo |
 |---|---|

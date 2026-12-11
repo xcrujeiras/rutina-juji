@@ -3,7 +3,7 @@
    - Manifiesto, iconos y fotos: se sirven de la caché y se actualizan en segundo plano.
    - Nada de otros dominios (vídeos de MuscleWiki, fuentes de Google…): pasa directo a la red.
    Al cambiar este archivo, sube el número de VERSION para que se borren las cachés viejas. */
-const VERSION = 3;
+const VERSION = 4;
 const CACHE = "rutina-juji-v" + VERSION;
 const PRECACHE = [
   "./",
