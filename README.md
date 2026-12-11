@@ -4,7 +4,7 @@ Rutina de gimnasio para principiantes: dos entrenos (Día A y Día B) de 5 ejerc
 
 Es una página web que funciona como una app: se instala en la pantalla de inicio del iPhone y funciona sin cobertura una vez abierta con conexión.
 
-**Dirección:** https://xiansorteos-cloud.github.io/rutina-juji/
+**Dirección:** https://xcrujeiras.github.io/rutina-juji/
 
 ## Instalarla en el iPhone
 
